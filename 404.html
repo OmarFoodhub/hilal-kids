@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HILAL KIDS">
+<title>HILAL KIDS</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="crest.svg">
+<link rel="stylesheet" href="styles.css?v=311f2ed56e">
+</head>
+<body>
+<header class="appbar" id="appbar">
+  <a class="brand" href="#/" aria-label="Hilal Kids">
+    <img class="brand-crest" src="crest.svg" alt="" width="28" height="28">
+    <span class="brand-word">Hilal<span class="brand-kids">Kids</span></span>
+  </a>
+  <form class="searchbox" id="searchForm" role="search">
+    <input id="searchInput" type="search" inputmode="search" autocomplete="off" autocorrect="off"
+           spellcheck="false" placeholder="Search" aria-label="Search">
+    <button class="search-go" type="submit" aria-label="Search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 1-4.8 13.3l-3 3a1 1 0 1 1-1.4-1.4l3-3A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+    </button>
+  </form>
+  <div class="app-actions">
+    <button class="icon-btn" id="favBtn" aria-label="Favourites" title="Favourites">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 21s-8-5-8-10.4A4.6 4.6 0 0 1 12 7.4 4.6 4.6 0 0 1 20 10.6C20 16 12 21 12 21Z"/></svg>
+    </button>
+    <button class="icon-btn" id="searchBtn" aria-label="Search" title="Search">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 1-4.8 13.3l-3 3a1 1 0 1 1-1.4-1.4l3-3A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="searchsheet" id="searchSheet">
+  <form class="searchsheet-form" id="searchFormMobile" role="search">
+    <input id="searchInputMobile" type="search" inputmode="search" autocomplete="off" autocorrect="off"
+           spellcheck="false" placeholder="Search Hilal Kids" aria-label="Search Hilal Kids">
+    <button class="search-go" type="submit" aria-label="Search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10.5 3a7.5 7.5 0 1 1-4.8 13.3l-3 3a1 1 0 1 1-1.4-1.4l3-3A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+    </button>
+    <button class="icon-btn" id="closeSearch" type="button" aria-label="Close search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg>
+    </button>
+  </form>
+</div>
+
+<nav class="chipbar" id="chipBar" aria-label="Categories"></nav>
+
+<main id="view"></main>
+
+<template id="cardTpl">
+  <a class="vcard">
+    <span class="thumb"><img alt="" loading="lazy" decoding="async"><span class="badge"></span>
+      <button class="fav" type="button" aria-label="Add to favourites" aria-pressed="false"></button>
+    </span>
+    <span class="meta">
+      <span class="vtitle"></span>
+      <span class="vsub"></span>
+    </span>
+  </a>
+</template>
+
+<template id="listTpl">
+  <a class="vrow">
+    <span class="vrow-thumb"><img alt="" loading="lazy" decoding="async"><span class="badge"></span></span>
+    <span class="vrow-meta">
+      <span class="vtitle"></span>
+      <span class="vsub"></span>
+    </span>
+  </a>
+</template>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button class="icon-btn" id="sheetClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="app.js?v=311f2ed56e"></script>
+</body>
+</html>
