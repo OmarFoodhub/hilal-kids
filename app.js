@@ -59,6 +59,7 @@
   }
 
   /* ---------- cards ---------- */
+  var cardSeq = 0;
   function makeCard(it) {
     var frag = $('cardTpl').content.cloneNode(true);
     var a = frag.querySelector('.vcard');
@@ -66,6 +67,8 @@
     a.href = it.k === 's' ? ('#/series/' + encodeURIComponent(it.ch)) : ('#/watch/' + it.yt);
     var img = frag.querySelector('img');
     img.src = thumb(it); img.alt = it.t;
+    if (cardSeq < 8) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
+    cardSeq++;
     img.addEventListener('error', function () {
       if (img.dataset.fb) return; img.dataset.fb = '1';
       img.src = 'https://i.ytimg.com/vi/' + it.yt + '/mqdefault.jpg';
