@@ -257,7 +257,7 @@
     });
     btnMute.addEventListener('click', function () {
       try {
-        if (ytPlayer.isMuted()) { ytPlayer.unMute(); var h = document.getElementById('soundHint'); if (h) h.remove(); }
+        if (ytPlayer.isMuted()) { ytPlayer.unMute(); }
         else { ytPlayer.mute(); }
       } catch (e) {}
       setTimeout(syncControls, 200);
@@ -294,26 +294,33 @@
           onReady: function (e) {
             try { var fr = e.target.getIframe(); if (fr) fr.setAttribute('tabindex', '-1'); } catch (err) {}
             if (window.__syncControls) window.__syncControls();
+            try { e.target.unMute(); } catch (err) {}
             try { e.target.playVideo(); } catch (err) {}
             setTimeout(function () {
               try {
-                if (e.target.getPlayerState && e.target.getPlayerState() !== 1) { e.target.mute(); e.target.playVideo(); showSoundHint(); }
-              } catch (err) {}
-            }, 1600);
+                var st = e.target.getPlayerState ? e.target.getPlayerState() : -1;
+                if (st !== 1 && st !== 3) armFirstGesture();
+              } catch (err) { armFirstGesture(); }
+            }, 1500);
           }
         }
       });
     });
   }
-  function showSoundHint() {
-    if (document.getElementById('soundHint')) return;
-    var stage = document.getElementById('stage');
-    if (!stage || !stage.parentNode) return;
-    var el = document.createElement('p');
-    el.id = 'soundHint';
-    el.className = 'sound-hint';
-    el.textContent = 'Sound is off. Choose Sound on to hear it.';
-    stage.parentNode.insertBefore(el, stage.nextSibling);
+  /* The browser only allows sound after the person has touched the page or pressed a
+     key. If the video could not start with sound, the first tap or Enter starts it. */
+  function armFirstGesture() {
+    if (window.__gestureArmed) return;
+    window.__gestureArmed = true;
+    function go(ev) {
+      if (ev && ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+      document.removeEventListener('pointerdown', go, true);
+      document.removeEventListener('keydown', go, true);
+      window.__gestureArmed = false;
+      try { if (ytPlayer) { ytPlayer.unMute(); ytPlayer.playVideo(); } } catch (e) {}
+    }
+    document.addEventListener('pointerdown', go, true);
+    document.addEventListener('keydown', go, true);
   }
   function showBroken(stage, it) {
     stage.innerHTML = '<div class="broken-note"><b>BROKEN LINK</b><span>This one will not play here any more.</span>' +
