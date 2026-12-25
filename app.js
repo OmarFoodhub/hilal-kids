@@ -296,12 +296,14 @@
             if (window.__syncControls) window.__syncControls();
             try { e.target.unMute(); } catch (err) {}
             try { e.target.playVideo(); } catch (err) {}
-            setTimeout(function () {
-              try {
-                var st = e.target.getPlayerState ? e.target.getPlayerState() : -1;
-                if (st !== 1 && st !== 3) armFirstGesture();
-              } catch (err) { armFirstGesture(); }
-            }, 1500);
+            [1600, 4500].forEach(function (ms) {
+              setTimeout(function () {
+                try {
+                  var st = e.target.getPlayerState ? e.target.getPlayerState() : -1;
+                  if (st !== 1) armFirstGesture();
+                } catch (err) { armFirstGesture(); }
+              }, ms);
+            });
           }
         }
       });
